@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Rota do Sol</title>
+  <link rel="stylesheet" href="./assets/css/main.css" />
+  <link rel="stylesheet" href="./assets/css/admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Painel Rota do Sol</h1>
+    <p>Cadastro rápido de locais e roteiros de Saquarema — <a href="./index.html" style="color: #ffb703; font-weight: 600;">Ver site público</a></p>
+  </header>
+
+  <main class="container">
+    <form id="form-ponto" class="admin-form">
+      <input type="text" id="titulo" placeholder="Título (ex.: Praia de Itaúna)" required />
+      <select id="categoria" required>
+        <option value="praias">Praias</option>
+        <option value="pontos_turisticos">Pontos Turísticos</option>
+        <option value="gastronomia">Gastronomia</option>
+        <option value="eventos">Eventos</option>
+        <option value="roteiros">Roteiros</option>
+        <option value="hospedagem">Hospedagem</option>
+      </select>
+      <input type="text" id="imagem" placeholder="Nome da imagem em img/ (ex.: praias.jpg)" />
+      <textarea id="descricao" placeholder="Descrição" required></textarea>
+      <button type="submit">Salvar</button>
+    </form>
+
+    <div id="lista-admin" class="cards-grid" style="margin-top: 2rem;"></div>
+  </main>
+
+  <script src="./assets/js/api.js"></script>
+  <script>
+    const form = document.getElementById("form-ponto");
+    const lista = document.getElementById("lista-admin");
+
+    function resolverImagemAdmin(imagem) {
+      if (!imagem || !imagem.trim()) return "./img/praias.jpg";
+      const img = imagem.trim();
+      if (img.startsWith("http") || img.startsWith("./") || img.startsWith("/")) return img;
+      return `./img/${img}`;
+    }
+
+    async function carregarLista() {
+      const itens = await buscarItensRotaDoSol("all");
+      if (!itens || !itens.length) {
+        lista.innerHTML = "<p>Nenhum item cadastrado no banco ainda.</p>";
+        return;
+      }
+
+      lista.innerHTML = itens.map((item) => `
+        <article class="card">
+          <img src="${resolverImagemAdmin(item.imagem)}" alt="${item.titulo}" onerror="this.onerror=null;this.src='./img/praias.jpg';" />
+          <div class="card-content">
+            <h3>${item.titulo}</h3>
+            <p><strong>Categoria:</strong> ${item.categoria}</p>
+            <p>${item.descricao}</p>
+            <button class="btn-delete" onclick="remover('${item.id}')">Excluir</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function remover(id) {
+      await excluirItemRotaDoSol(id);
+      carregarLista();
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await criarItemRotaDoSol({
+        titulo: document.getElementById("titulo").value,
+        categoria: document.getElementById("categoria").value,
+        imagem: document.getElementById("imagem").value,
+        descricao: document.getElementById("descricao").value,
+      });
+      form.reset();
+      carregarLista();
+    });
+
+    document.addEventListener("DOMContentLoaded", carregarLista);
+  </script>
+</body>
+</html>

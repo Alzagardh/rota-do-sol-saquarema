@@ -1,0 +1,181 @@
+:root {
+  /* Variáveis principais mantidas e refinadas */
+  --primary-color: #0077b6;     /* Azul oceânico principal */
+  --secondary-color: #ffb703;   /* Destaque quente (sol) */
+  --bg-color: #f8f9fa;          /* Fundo geral da página */
+  --text-color: #1e293b;        /* Texto principal com bom contraste */
+
+  /* Variáveis auxiliares para estética de Saquarema */
+  --nav-bg: #082f49;            /* Topo azul-marinho profundo */
+  --accent-color: #0ea5e9;      /* Botões ativos e ações */
+  --accent-hover: #0284c7;      /* Hover dos botões */
+  --card-bg: #ffffff;           /* Fundo dos cartões */
+  --muted-text: #475569;        /* Textos secundários */
+  --border-soft: #e2e8f0;       /* Bordas sutis */
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Cabeçalho / Hero */
+.site-header {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(8, 47, 73, 0.86), rgba(0, 119, 182, 0.72)),
+    url("../../img/fundo.jpg") center / cover no-repeat;
+  background-color: var(--nav-bg);
+  color: #ffffff;
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(8, 47, 73, 0.2);
+}
+
+.site-header h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.site-header p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #e2e8f0;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Container principal */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* Barra de filtros */
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.filter-btn {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+}
+
+/* Grade e cartões dinâmicos (#cards-grid) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.cards-grid > * {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cards-grid > *:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+}
+
+.cards-grid img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 1.25rem;
+}
+
+.card-content h2,
+.card-content h3 {
+  font-size: 1.2rem;
+  color: var(--nav-bg);
+  margin-bottom: 0.4rem;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  margin-bottom: 1rem;
+}
+
+.card-content a,
+.card-content button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.card-content a:hover,
+.card-content button:hover {
+  background-color: var(--accent-hover);
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 2.5rem 1rem;
+  }
+
+  .container {
+    padding: 1.5rem 1rem;
+  }
+}

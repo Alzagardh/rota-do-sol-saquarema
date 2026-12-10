@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota do Sol | Guia Turístico de Saquarema</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Rota do Sol</h1>
+        <p>Descubra as belezas, história e cultura de Saquarema</p>
+    </header>
+
+    <main class="container">
+        <section class="filter-section">
+            <button class="filter-btn active" data-category="all">Todos</button>
+            <button class="filter-btn" data-category="praias">Praias</button>
+            <button class="filter-btn" data-category="pontos_turisticos">Pontos Turísticos</button>
+            <button class="filter-btn" data-category="gastronomia">Gastronomia</button>
+            <button class="filter-btn" data-category="eventos">Eventos</button>
+            <button class="filter-btn" data-category="roteiros">Roteiros</button>
+            <button class="filter-btn" data-category="hospedagem">Hospedagem</button>
+        </section>
+
+        <div id="cards-grid" class="cards-grid">
+            <!-- Conteúdo carregado dinamicamente via JavaScript -->
+        </div>
+    </main>
+    <script src="./assets/js/api.js"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+</html>
